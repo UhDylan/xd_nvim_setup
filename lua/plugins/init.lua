@@ -1,7 +1,7 @@
 return {
   {
     "stevearc/conform.nvim",
-    -- event = 'BufWritePre', -- uncomment for format on save
+    event = "BufWritePre", -- uncomment for format on save
     opts = require "configs.conform",
   },
 
@@ -18,8 +18,8 @@ return {
     ---@module 'oil'
     opts = {},
     -- Optional dependencies
-    dependencies = { { "nvim-mini/mini.icons", opts = {} } },
-    -- dependencies = { "nvim-tree/nvim-web-devicons" }, -- use if you prefer nvim-web-devicons
+    -- dependencies = { { "nvim-mini/mini.icons", opts = {} } },
+    dependencies = { "nvim-tree/nvim-web-devicons" }, -- use if you prefer nvim-web-devicons
     -- Lazy loading is not recommended because it is very tricky to make it work correctly in all situations.
     lazy = false,
   },
@@ -28,7 +28,9 @@ return {
     "yetone/avante.nvim",
     event = "VeryLazy",
     version = false,
-    build = vim.fn.has "win32" ~= 0 and "cargo build --release" or "make",
+    build = vim.fn.has "win32" ~= 0
+        and 'pwsh -NoProfile -Command "cargo build --release --workspace; $r = "$env:LOCALAPPDATA\\nvim-data\\lazy-rocks\\avante.nvim\\lib\\lua\\5.1"; New-Item -ItemType Directory -Force -Path build, $r | Out-Null; Copy-Item target\\release\\avante_*.dll build\\ -Force; Copy-Item target\\release\\avante_*.dll $r -Force"'
+      or "make",
     dependencies = {
       "nvim-lua/plenary.nvim",
       "MunifTanjim/nui.nvim",
@@ -98,13 +100,17 @@ return {
   -- test new blink
   -- { import = "nvchad.blink.lazyspec" },
 
-  -- {
-  -- 	"nvim-treesitter/nvim-treesitter",
-  -- 	opts = {
-  -- 		ensure_installed = {
-  -- 			"vim", "lua", "vimdoc",
-  --      "html", "css"
-  -- 		},
-  -- 	},
-  -- },
+  {
+    "nvim-treesitter/nvim-treesitter",
+    opts = {
+      ensure_installed = {
+        "vim",
+        "lua",
+        "vimdoc",
+        "html",
+        "css",
+        "rust",
+      },
+    },
+  },
 }

@@ -19,14 +19,14 @@ local function switch_tabufline(direction)
 end
 
 map("n", "<Tab>", function()
-  switch_tabufline("next")
+  switch_tabufline "next"
 end, { desc = "buffer goto next" })
 
 map("n", "<S-Tab>", function()
-  switch_tabufline("prev")
+  switch_tabufline "prev"
 end, { desc = "buffer goto prev" })
 
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
-map("n", "-", "<CMD>Oil<CR>", { desc = "open parent directory"})
 map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
+map("n", "-", "<CMD>Oil<CR>", { desc = "open parent directory" })
